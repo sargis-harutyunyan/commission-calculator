@@ -94,6 +94,10 @@ final class CommissionService
         ];
     }
 
+    /**
+     * @param array<string, string> $record
+     * @return array<string, string>
+     */
     private function checkExisting(array $record, CommissionRequest $request): array
     {
         if (

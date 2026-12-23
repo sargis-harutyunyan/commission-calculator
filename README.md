@@ -38,6 +38,7 @@ Duplicate transactions are handled using `reseller_id` and `source_tx_id`. If th
 3. Configure the database connection in `examples/example.php`.
 4. Run `php examples/example.php`.
 
-## Tests
+## Tests and Static Analysis
 
-Run `composer test`. The tests use an in-memory SQLite database, so MySQL is not needed.
+- `composer test` runs PHPUnit. The tests use an in-memory SQLite database, so MySQL is not needed.
+- `composer stan` runs PHPStan (level 6).

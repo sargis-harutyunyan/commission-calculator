@@ -1,0 +1,7 @@
+parameters:
+    level: 6
+    paths:
+        - src
+        - tests
+    # PHPDoc types are not enforced by PHP, so runtime checks for them are still useful
+    treatPhpDocTypesAsCertain: false

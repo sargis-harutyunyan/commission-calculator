@@ -11,14 +11,24 @@ final class CommissionRepository
 {
     public function __construct(private readonly PDO $pdo) {}
 
+    /**
+     * @return array<string, string>|null
+     */
     public function find(int $resellerId, string $sourceTxId): ?array
     {
         $stmt = $this->pdo->prepare(
-            'SELECT * FROM commissions WHERE reseller_id = ? AND source_tx_id = ?'
+            'SELECT id, reseller_id, source_tx_id, reseller_level, ggr_usd,
+                    percentage, commission_usd, payout_amount,
+                    payout_currency, exchange_rate
+            FROM commissions
+            WHERE reseller_id = ? AND source_tx_id = ?'
         );
         $stmt->execute([$resellerId, $sourceTxId]);
 
-        return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        // PDO returns integer columns as int since PHP 8.1, keep all values as strings
+        return $row === false ? null : array_map('strval', $row);
     }
 
     public function insert(Commission $commission): string

@@ -21,6 +21,9 @@ final class CommissionService
         private readonly ExchangeRateRepository $exchangeRates
     ) {}
 
+    /**
+     * @return array<string, string>
+     */
     public function processCommission(CommissionRequest $request): array
     {
         $existing = $this->commissions->find($request->resellerId, $request->sourceTxId);

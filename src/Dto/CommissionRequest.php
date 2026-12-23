@@ -30,7 +30,8 @@ final class CommissionRequest
 
         AmountValidator::ggr($ggrUsd);
 
-        if (trim($sourceTxId) === '' || strlen($sourceTxId) > 128) {
+        // MySQL ignores trailing spaces when comparing, so "tx" and "tx " would clash
+        if ($sourceTxId === '' || trim($sourceTxId) !== $sourceTxId || strlen($sourceTxId) > 128) {
             throw new InvalidArgumentException('Invalid source_tx_id');
         }
     }

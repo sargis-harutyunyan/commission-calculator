@@ -12,6 +12,7 @@ Built with PHP 8.1+, MySQL, PDO and BCMath.
 - `src/Repository/` - database queries
 - `database/` - database schema
 - `examples/` - usage example
+- `tests/` - PHPUnit tests
 
 ## How It Works
 
@@ -24,11 +25,11 @@ Default percentages:
 - Level 4: 1%
 - Level 5: 0.5%
 
-GGR always in USD. The commission is first calculated in USD and then converted to the resellers currency using exchange rates from the DB.
+GGR is always in USD. The commission is first calculated in USD and then converted to the reseller's currency using exchange rates from the DB. A rate is the price of one currency unit in USD, so the payout is `commission_usd / rate`.
 
 If GGR is zero or negative, the commission is 0.
 
-Duplicate transactions are handled using `reseller_id` and `source_tx_id`. If the transaction already exists with the same parameters, the existing record is returned. Otherwise, an exception is trown.
+Duplicate transactions are handled using `reseller_id` and `source_tx_id`. If the transaction already exists with the same parameters, the existing record is returned. Otherwise, an exception is thrown. The unique key in the database also covers two identical requests running at the same time. Transaction ids are case-sensitive.
 
 ## How to Run
 
@@ -36,3 +37,7 @@ Duplicate transactions are handled using `reseller_id` and `source_tx_id`. If th
 2. Import `database/schema.sql` into MySQL.
 3. Configure the database connection in `examples/example.php`.
 4. Run `php examples/example.php`.
+
+## Tests
+
+Run `composer test`. The tests use an in-memory SQLite database, so MySQL is not needed.
